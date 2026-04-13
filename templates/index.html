@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Student Performance Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; padding: 20px; }
+        .container { max-width: 950px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); display: flex; gap: 30px; }
+        .form-part { flex: 1; }
+        .result-part { flex: 1; text-align: center; border-left: 1px solid #dee2e6; padding-left: 30px; min-height: 400px; }
+        h2 { color: #2c3e50; margin-top: 0; padding-bottom: 10px; border-bottom: 2px solid #3498db; }
+        label { font-weight: 600; display: block; margin-top: 12px; color: #495057; }
+        select, input { width: 100%; padding: 10px; margin: 6px 0 14px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; background: #2c3e50; color: white; padding: 14px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #34495e; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        img { max-width: 100%; margin-top: 20px; border-radius: 8px; }
+        .prediction-box { background: #e8f0fe; padding: 15px; border-radius: 8px; color: #1a73e8; margin-top: 20px; border: 1px solid #d2e3fc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-part">
+            <h2>Data Entry</h2>
+            <form action="/predict" method="post">
+                <label>Gender</label>
+                <select name="gender"><option>female</option><option>male</option></select>
+                
+                <label>Race/Ethnicity</label>
+                <select name="race/ethnicity">
+                    <option>group A</option><option>group B</option><option>group C</option><option>group D</option><option>group E</option>
+                </select>
+
+                <label>Parental Education</label>
+                <select name="parental level of education">
+                    <option>some high school</option><option>high school</option><option>associate's degree</option><option>bachelor's degree</option><option>master's degree</option>
+                </select>
+
+                <label>Lunch Type</label>
+                <select name="lunch"><option>standard</option><option>free/reduced</option></select>
+
+                <label>Test Prep Course</label>
+                <select name="test preparation course"><option>none</option><option>completed</option></select>
+
+                <label>Math Score</label>
+                <input type="number" name="math score" min="0" max="100" required>
+
+                <label>Reading Score</label>
+                <input type="number" name="reading score" min="0" max="100" required>
+
+                <button type="submit">Run AI Prediction</button>
+            </form>
+        </div>
+
+        <div class="result-part">
+            <h2>Analysis Result</h2>
+
+            {% if prediction_text %}
+                <div class="prediction-box">
+                    <h3 style="margin: 0;">{{ prediction_text }}</h3>
+                </div>
+
+                {% if graph_url %}
+                    <div>
+                        <img src="data:image/png;base64,{{ graph_url }}" alt="AI Prediction Graph">
+                    </div>
+                {% endif %}
+
+            {% else %}
+                <div style="margin-top: 130px; color: #adb5bd;">
+                    <p>Input data and click "Run AI Prediction" to see the numerical output and comparative analysis graph.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
